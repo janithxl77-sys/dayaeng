@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shop - Daya Engineering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f5f7fc; color: #1e293b; overflow-x: hidden; }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; background: linear-gradient(135deg, #2563eb, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-links { display: flex; gap: 0.8rem; list-style: none; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; color: #1e293b; font-weight: 500; font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+        .nav-links a:hover { color: #2563eb; }
+        .container { max-width: 1400px; margin: 1.5rem auto; padding: 0 1rem; }
+        h1 { text-align: center; margin-bottom: 1rem; font-size: 1.8rem; }
+        .category-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; justify-content: center; }
+        .cat-tab { background: #e2e8f0; padding: 0.4rem 1rem; border-radius: 40px; cursor: pointer; font-size: 0.85rem; transition: 0.2s; }
+        .cat-tab.active { background: #2563eb; color: white; }
+        .product-grid { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; }
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 340px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .product-card.visible { opacity: 1; transform: translateY(0); }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15); border-color: #2563eb; }
+        .product-img { height: 200px; overflow: hidden; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; }
+        .product-info { padding: 1rem; }
+        .price { color: #2563eb; font-size: 1.3rem; font-weight: bold; margin: 0.5rem 0; }
+        .badge { background: #e2e8f0; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.7rem; display: inline-block; margin: 0.2rem; }
+        .btn-like, .btn-comment {
+            background: none;
+            border: 1px solid #cbd5e1;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        .btn-like:hover, .btn-comment:hover { background: #2563eb; color: white; border-color: #2563eb; }
+        .comments { margin-top: 0.5rem; font-size: 0.75rem; color: #64748b; max-height: 60px; overflow-y: auto; }
+        footer { text-align: center; padding: 1.5rem; background: white; border-top: 1px solid #e2e8f0; margin-top: 2rem; font-size: 0.8rem; }
+        @media (min-width: 640px) {
+            .product-card { max-width: 300px; }
+            .product-grid { gap: 1.5rem; }
+        }
+        @media (min-width: 1024px) {
+            .product-card { max-width: 320px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">DAYA <span style="color:#2563eb;">ENG.</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>Our Products</h1>
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+    <footer><p>&copy; 2026 Daya Engineering</p></footer>
+
+    <script>
+        let products = [], categories = [], activeCategory = null;
+        function loadData() {
+            const storedProducts = localStorage.getItem('daya_products');
+            const storedCategories = localStorage.getItem('daya_categories');
+            if (storedProducts) products = JSON.parse(storedProducts); else products = [];
+            if (storedCategories) categories = JSON.parse(storedCategories); else categories = [];
+            renderCategories(); renderProducts();
+        }
+        function renderCategories() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = `<div class="cat-tab ${activeCategory === null ? 'active' : ''}" data-cat="all">All</div>`;
+            categories.forEach(cat => { container.innerHTML += `<div class="cat-tab ${activeCategory === cat.id ? 'active' : ''}" data-cat="${cat.id}">${cat.name}</div>`; });
+            document.querySelectorAll('.cat-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const catId = tab.getAttribute('data-cat');
+                    activeCategory = catId === 'all' ? null : parseInt(catId);
+                    renderCategories(); renderProducts();
+                });
+            });
+        }
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            let filtered = activeCategory ? products.filter(p => p.categoryId === activeCategory) : products;
+            if (filtered.length === 0) { grid.innerHTML = '<p style="text-align:center;">No products found.</p>'; return; }
+            grid.innerHTML = '';
+            filtered.forEach(p => {
+                const catName = categories.find(c => c.id === p.categoryId)?.name || 'Uncategorized';
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `<div class="product-img"><img src="${p.image}" onerror="this.src='https://via.placeholder.com/400?text=Steel'"></div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p>${p.description || ''}</p>
+                        <div><span class="badge">${catName}</span> ${p.size ? `<span class="badge">📏 ${p.size}</span>` : ''} ${p.finish ? `<span class="badge">✨ ${p.finish}</span>` : ''}</div>
+                        <div class="price">LKR ${p.price}</div>
+                        <div><button class="btn-like" onclick="likeProduct(${p.id})"><i class="fas fa-thumbs-up"></i> Like</button><span style="margin-left:0.5rem;" id="likes-${p.id}">❤️ ${p.likes || 0}</span>
+                        <button class="btn-comment" onclick="promptComment(${p.id})"><i class="fas fa-comment"></i> Comment</button></div>
+                        <div class="comments" id="comments-${p.id}">${(p.comments || []).slice(-3).map(c => `💬 ${c}<br>`).join('')}</div>
+                    </div>`;
+                grid.appendChild(card);
+            });
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.product-card').forEach(card => observer.observe(card));
+        }
+        window.likeProduct = (id) => { let p = products.find(p => p.id === id); if (p) { p.likes = (p.likes || 0) + 1; localStorage.setItem('daya_products', JSON.stringify(products)); document.getElementById(`likes-${id}`).innerHTML = `❤️ ${p.likes}`; } };
+        window.promptComment = (id) => { let comment = prompt("Write your comment:"); if (comment) { let p = products.find(p => p.id === id); if (p) { p.comments = p.comments || []; p.comments.push(comment); localStorage.setItem('daya_products', JSON.stringify(products)); renderProducts(); } } };
+        loadData();
+    </script>
+</body>
+</html>

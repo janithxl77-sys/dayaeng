@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>About - Daya Engineering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f5f7fc; color: #1e293b; overflow-x: hidden; }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; background: linear-gradient(135deg, #2563eb, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-links { display: flex; gap: 0.8rem; list-style: none; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; color: #1e293b; font-weight: 500; font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+        .nav-links a:hover { color: #2563eb; }
+        .container { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; }
+        .about-img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 24px; margin-bottom: 1.5rem; box-shadow: 0 10px 20px -5px rgba(0,0,0,0.05); }
+        .stats { display: flex; gap: 1rem; justify-content: center; margin: 2rem 0; flex-wrap: wrap; }
+        .stat-card { background: white; padding: 1rem; border-radius: 24px; text-align: center; width: 140px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; }
+        .stat-card h2 { font-size: 1.8rem; color: #2563eb; }
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        footer { text-align: center; padding: 1.5rem; background: white; border-top: 1px solid #e2e8f0; margin-top: 2rem; font-size: 0.8rem; }
+        @media (min-width: 768px) {
+            .stat-card { width: 180px; padding: 1.5rem; }
+            .about-img { max-height: 400px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">DAYA <span style="color:#2563eb;">ENG.</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <img src="https://images.unsplash.com/photo-1574689211272-bc15e64d008f?auto=format&fit=crop&q=80&w=800" alt="Workshop" class="fade-up">
+        <h1 class="fade-up" style="color: #2563eb; margin: 1rem 0; font-size: 1.8rem;">Our Story</h1>
+        <p class="fade-up" style="line-height: 1.6; font-size: 0.95rem;">Located at Nagolla, Dambulla Road, Daya Engineering has been at the forefront of stainless steel fabrication for vehicles. We have built our reputation on the pillars of extreme durability, precision craftsmanship, and outstanding customer service.</p>
+        <p class="fade-up" style="margin-top: 1rem; line-height: 1.6; font-size: 0.95rem;">Whether you need standard accessories like side mirror arms and exhaust tips, or custom bumper guards fitted perfectly to your commercial vehicle, our expert welders and fabricators deliver products that withstand the test of time and weather.</p>
+        <div class="stats">
+            <div class="stat-card fade-up"><h2>10+</h2><p>Years</p></div>
+            <div class="stat-card fade-up"><h2>500+</h2><p>Clients</p></div>
+            <div class="stat-card fade-up"><h2>100%</h2><p>Quality</p></div>
+        </div>
+    </div>
+    <footer><p>&copy; 2026 Daya Engineering</p></footer>
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
